@@ -1,0 +1,10 @@
+building_energy:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'bdg2-energy') }}"
+      dataset: bdg2_energy_perf
+      location: US
+      threads: 4

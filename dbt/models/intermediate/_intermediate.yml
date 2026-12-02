@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_weather_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [site_id, obs_date]
+
+  - name: int_electricity_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [building_id, obs_date]
+    columns:
+      - name: hours_observed
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 24

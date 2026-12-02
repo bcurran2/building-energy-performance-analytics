@@ -1,0 +1,19 @@
+name: building_energy
+version: "1.0.0"
+profile: building_energy
+
+model-paths: ["models"]
+
+vars:
+  sites: ["Bull", "Fox", "Panther", "Cockatoo", "Hog", "Rat", "Bear", "Peacock"]
+  cooling_base_f: 74
+  heating_base_f: 68
+
+models:
+  building_energy:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
