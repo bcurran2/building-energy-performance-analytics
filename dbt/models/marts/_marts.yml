@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_building_yoy
+    columns:
+      - name: building_id
+        data_tests:
+          - unique
+          - not_null
+      - name: fit_quality
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["good", "fair", "low confidence"]

@@ -8,3 +8,10 @@ sources:
       - name: buildings
       - name: electricity
       - name: weather
+
+  - name: model_outputs
+    database: "{{ env_var('GCP_PROJECT', 'bdg2-energy') }}"
+    schema: bdg2_energy_perf
+    tables:
+      - name: baseline_models
+      - name: daily_expected

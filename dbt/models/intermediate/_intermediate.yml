@@ -19,3 +19,29 @@ models:
               arguments:
                 min_value: 1
                 max_value: 24
+
+  - name: int_building_quality
+    columns:
+      - name: building_id
+        data_tests:
+          - unique
+          - not_null
+      - name: is_usable
+        data_tests:
+          - not_null
+
+  - name: int_building_daily
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [building_id, obs_date]
+    columns:
+      - name: kwh
+        data_tests:
+          - not_null
+      - name: cdd
+        data_tests:
+          - not_null
+      - name: hdd
+        data_tests:
+          - not_null
