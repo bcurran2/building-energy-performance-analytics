@@ -8,6 +8,8 @@ vars:
   sites: ["Bull", "Fox", "Panther", "Cockatoo", "Hog", "Rat", "Bear", "Peacock"]
   cooling_base_f: 74
   heating_base_f: 68
+  energy_rate_per_kwh: 0.10
+  demand_rate_per_kw: 12.0
 
 models:
   building_energy:
