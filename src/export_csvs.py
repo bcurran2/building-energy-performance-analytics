@@ -11,6 +11,7 @@ TABLES = [
     "mart_building_monthly_demand",
     "mart_setpoint_scenario",
     "mart_building_anomalies",
+    "mart_building_monthly",
 ]
 OUT_DIR = Path(__file__).resolve().parent.parent / "exports"
 

@@ -28,3 +28,9 @@ models:
       - name: peak_kw
         data_tests:
           - not_null
+
+  - name: mart_building_monthly
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [building_id, month]
