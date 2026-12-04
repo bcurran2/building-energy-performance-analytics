@@ -2,7 +2,7 @@
 
 Weather-normalized electricity use for 975 commercial buildings across 8 sites in the open BDG2 dataset, comparing 2017 to 2016. The project separates how much of a year-over-year change is explained by weather from how much is left over, flags buildings whose unexplained change is large, and estimates demand and cost scenarios.
 
-Tableau Public dashboards: link added at publish.
+![Portfolio Overview](assets/portfolio_overview_tableau.png)
 
 ## The Question
 
@@ -50,9 +50,23 @@ The raw BDG2 tables are loaded into BigQuery separately; the load step is not pa
 
 ## Dashboards
 
-1. **Portfolio Overview.** Monthly actual vs weather-expected use, year-over-year use per building day, and the decomposition into total, weather and underlying change, filterable by site.
-2. **Building Drill-Down.** Top 15 buildings by underlying change per site, with a monthly actual vs expected view that follows the selected building. Filters for site, space use and anomaly status.
-3. **Demand and Cost.** Energy and demand cost, average load factor by space use, and modeled setpoint savings by site and space use.
+### Portfolio Overview
+
+Monthly actual vs weather-expected use, year-over-year use per building day, and the decomposition into total, weather and underlying change, filterable by site.
+
+![Portfolio Overview](assets/portfolio_overview_tableau.png)
+
+### Building Drill-Down
+
+Top 15 buildings by underlying change per site, with a monthly actual vs expected view that follows the selected building. Filters for site, space use and anomaly status.
+
+![Building Drill-Down](assets/building_drill_down_tableau.png)
+
+### Demand and Cost
+
+Energy and demand cost, average load factor by space use, and modeled setpoint savings by site and space use.
+
+![Demand and Cost](assets/demand_and_cost_tableau.png)
 
 A Power BI version is planned.
 
@@ -97,6 +111,7 @@ Run `src/` scripts from the repo root. Optional dbt vars: `anomaly_threshold_pct
 
 ## Repository Layout
 
+    assets/                   dashboard screenshots
     dbt/models/staging        typed views over the raw tables
     dbt/models/intermediate   daily rollups and data-quality screen
     dbt/models/marts          dashboard-ready tables
